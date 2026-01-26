@@ -32,14 +32,19 @@
 ### Requisitos
 
 ```bash
-# Dependencias Python
-pip install ntplib scipy numpy scikit-learn
+# En Arch Linux (recomendado)
+sudo pacman -S python-ntplib python-numpy python-scipy python-scikit-learn
 
-# En Arch Linux
-sudo pacman -S python-numpy python-scipy python-scikit-learn
+# O usar el script de instalación incluido
+chmod +x install_dependencies.sh
+./install_dependencies.sh
 
 # En Ubuntu/Debian
 sudo apt install python3-numpy python3-scipy python3-sklearn
+pip3 install ntplib
+
+# Instalación manual con pip (requiere --break-system-packages en algunos sistemas)
+pip install ntplib scipy numpy scikit-learn
 ```
 
 ### Clonar repositorio
@@ -51,11 +56,13 @@ cd atomic-time-sync
 
 ## 💻 Uso
 
-**Requiere privilegios de root** para optimizaciones de sistema (nice, CPU affinity, socket buffers).
+**Recomendado: Ejecutar con privilegios de root** para optimizaciones de sistema (nice, CPU affinity, socket buffers).
 
 ```bash
 sudo python3 atomic_time_sync.py
 ```
+
+**Nota**: El programa puede ejecutarse sin sudo, pero mostrará advertencias y algunas optimizaciones no estarán disponibles (menor precisión).
 
 ### Salida esperada
 

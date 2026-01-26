@@ -1912,13 +1912,19 @@ def optimize_system_for_time_sync():
     - Buffers de socket optimizados
     """
     # Verificar privilegios de root
-    if os.geteuid() != 0:
-        print(f"{R}╔══════════════════════════════════════════════════════════════════╗{X}")
-        print(f"{R}║  ERROR: Se requieren privilegios de root para modo precisión     ║{X}")
-        print(f"{R}║                                                                  ║{X}")
-        print(f"{R}║  Ejecuta con: sudo python3 atomic_time_sync.py                   ║{X}")
-        print(f"{R}╚══════════════════════════════════════════════════════════════════╝{X}")
-        sys.exit(1)
+    is_root = os.geteuid() == 0
+    if not is_root:
+        print(f"{Y}╔══════════════════════════════════════════════════════════════════╗{X}")
+        print(f"{Y}║  ADVERTENCIA: Ejecutando sin privilegios de root                  ║{X}")
+        print(f"{Y}║                                                                  ║{X}")
+        print(f"{Y}║  Algunas optimizaciones no estarán disponibles:                 ║{X}")
+        print(f"{Y}║  - Prioridad máxima (nice -20)                                   ║{X}")
+        print(f"{Y}║  - Afinidad de CPU                                                ║{X}")
+        print(f"{Y}║  - Límites de recursos                                            ║{X}")
+        print(f"{Y}║                                                                  ║{X}")
+        print(f"{Y}║  Para máxima precisión, ejecuta con:                               ║{X}")
+        print(f"{Y}║  sudo python3 atomic_time_sync.py                                ║{X}")
+        print(f"{Y}╚══════════════════════════════════════════════════════════════════╝{X}\n")
     
     try:
         # 1. Máxima prioridad en planificador (nice -20)

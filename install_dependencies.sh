@@ -6,17 +6,31 @@ echo ""
 
 # Verificar si estamos en Arch Linux
 if command -v pacman &> /dev/null; then
-    echo "📦 Detectado Arch Linux - Instalando con pacman..."
+    echo "📦 Detectado Arch Linux - Instalando dependencias..."
     echo ""
     
-    # Instalar paquetes del sistema
-    sudo pacman -S --needed python-ntplib python-numpy python-scipy python-scikit-learn
+    # Instalar paquetes del sistema (ntplib no está en repos oficiales)
+    echo "Instalando numpy, scipy, scikit-learn desde repositorios..."
+    sudo pacman -S --needed python-numpy python-scipy python-scikit-learn
     
     echo ""
-    echo "✅ Dependencias instaladas desde repositorios oficiales"
+    echo "Instalando ntplib con pip (no disponible en repos oficiales)..."
+    # Intentar instalar sin sudo primero (en entorno usuario)
+    python3 -m pip install --user ntplib 2>/dev/null || \
+    sudo python3 -m pip install --break-system-packages ntplib
+    
+    echo ""
+    echo "✅ Dependencias instaladas"
     echo ""
     echo "Verificando instalación..."
-    python3 -c "import ntplib, numpy, scipy, sklearn; print('✅ Todas las dependencias están disponibles')" 2>/dev/null || echo "⚠️  Algunas dependencias no se encontraron"
+    python3 -c "import ntplib, numpy, scipy, sklearn; print('✅ Todas las dependencias están disponibles')" 2>/dev/null || {
+        echo "⚠️  Algunas dependencias no se encontraron"
+        echo ""
+        echo "Si ntplib no se encuentra, intenta:"
+        echo "  python3 -m pip install --user ntplib"
+        echo "  O con sudo:"
+        echo "  sudo python3 -m pip install --break-system-packages ntplib"
+    }
     
 else
     echo "📦 Instalando con pip (requiere sudo)..."
@@ -24,5 +38,5 @@ else
 fi
 
 echo ""
-echo "✅ Ahora puedes ejecutar:"
+echo "✅ Instalación completada. Ahora puedes ejecutar:"
 echo "   sudo python3 atomic_time_sync.py"

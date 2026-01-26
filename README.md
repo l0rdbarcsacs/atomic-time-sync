@@ -31,20 +31,37 @@
 
 ### Requisitos
 
-```bash
-# En Arch Linux (recomendado)
-sudo pacman -S python-ntplib python-numpy python-scipy python-scikit-learn
+#### Opción 1: Entorno Virtual (Recomendado para Arch Linux)
 
-# O usar el script de instalación incluido
+```bash
+# Crear y configurar entorno virtual
+chmod +x setup_venv.sh
+./setup_venv.sh
+
+# Ejecutar con el script incluido
+chmod +x run.sh
+sudo ./run.sh
+```
+
+#### Opción 2: Instalación Global (Arch Linux)
+
+```bash
+# Instalar paquetes del sistema
+sudo pacman -S python-numpy python-scipy python-scikit-learn
+
+# ntplib no está en repos oficiales, instalar con pip
+sudo python3 -m pip install --break-system-packages ntplib
+
+# O usar el script de instalación
 chmod +x install_dependencies.sh
 ./install_dependencies.sh
+```
 
-# En Ubuntu/Debian
+#### Opción 3: Ubuntu/Debian
+
+```bash
 sudo apt install python3-numpy python3-scipy python3-sklearn
 pip3 install ntplib
-
-# Instalación manual con pip (requiere --break-system-packages en algunos sistemas)
-pip install ntplib scipy numpy scikit-learn
 ```
 
 ### Clonar repositorio
@@ -58,8 +75,24 @@ cd atomic-time-sync
 
 **Recomendado: Ejecutar con privilegios de root** para optimizaciones de sistema (nice, CPU affinity, socket buffers).
 
+### Con entorno virtual (Arch Linux - Recomendado)
+
 ```bash
+# Primera vez: configurar venv
+./setup_venv.sh
+
+# Ejecutar
+sudo ./run.sh
+```
+
+### Sin entorno virtual
+
+```bash
+# Con sudo (recomendado - máxima precisión)
 sudo python3 atomic_time_sync.py
+
+# Sin sudo (funciona pero con advertencias)
+python3 atomic_time_sync.py
 ```
 
 **Nota**: El programa puede ejecutarse sin sudo, pero mostrará advertencias y algunas optimizaciones no estarán disponibles (menor precisión).

@@ -25,6 +25,9 @@ venv/
 ENV/
 env/
 .venv/
+# Pero mantener los scripts de setup
+!setup_venv.sh
+!run.sh
 
 # IDE
 .idea/
